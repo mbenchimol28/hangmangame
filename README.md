@@ -1,41 +1,39 @@
 Jogo da Forca com Vocabulário Extenso e Dicas (Python)
-Este é um projeto de um clássico Jogo da Forca desenvolvido em Python, utilizando os princípios de Programação Orientada a Objetos.
+Este é um projeto de um clássico Jogo da Forca desenvolvido em Python, usando os princípios de Programação Orientada a Objetos.
 
-O grande diferencial deste jogo é que ele não depende de uma lista de palavras manual. Em vez disso, ele utiliza a poderosa biblioteca NLTK (Natural Language Toolkit) para aceder a um vocabulário com milhares de palavras em português. Além disso, ele usa a WordNet para gerar dicas de categoria automaticamente, tornando o jogo desafiador, mas justo.
+O diferencial do jogo é não depender de uma lista de palavras escrita à mão. Ele usa a biblioteca NLTK (Natural Language Toolkit) para acessar um vocabulário com milhares de palavras em português. Além disso, usa a WordNet para gerar dicas de categoria automaticamente, o que torna o jogo desafiador e justo.
 
 Funcionalidades
-Linguagem: Totalmente em Português-BR.
+Linguagem: totalmente em português do Brasil.
 
-Paradigma: Desenvolvido com Programação Orientada a Objetos (POO), encapsulando a lógica do jogo numa classe Hangman.
+Paradigma: desenvolvido com POO. A lógica do jogo fica encapsulada na classe Hangman.
 
-Vocabulário Gigante: Utiliza o corpus mac_morpho do NLTK para um banco de palavras com milhares de opções.
+Vocabulário grande: usa o corpus mac_morpho do NLTK, com milhares de opções.
 
-Dicas Automáticas: Usa a WordNet para gerar uma dica de categoria para cada palavra (ex: "Fruta", "Animal", "Ferramenta"), tornando o jogo muito mais divertido.
+Dicas automáticas: usa a WordNet para gerar uma dica de categoria para cada palavra (por exemplo, "Fruta", "Animal" ou "Ferramenta").
 
-Autossuficiente: Não requer a criação manual de ficheiros de texto com palavras (palavras.txt).
+Sem arquivos extras: não é preciso criar um arquivo de texto com palavras (palavras.txt).
 
-Como Colocar para Funcionar
-Para executar este projeto na sua máquina, siga os passos abaixo.
+Como colocar para funcionar
+Para executar o projeto na sua máquina, siga os passos abaixo.
 
 Pré-requisitos
-Python 3.7 ou superior instalado na sua máquina.
+Python 3.7 ou superior.
 
-Guia de Instalação
-1. Clone o Repositório
+Guia de instalação
+1. Clone o repositório
 
-Primeiro, clone este repositório para a sua máquina local usando Git. Abra o seu terminal e digite:
+Primeiro, clone este repositório com o Git:
 
 git clone https://github.com/mbenchimol28/hangmangame.git
 
-(Lembre-se de substituir seu-usuario/seu-repositorio pelo caminho real do seu projeto)
+Depois, entre na pasta do projeto:
 
-Depois, navegue para a pasta do projeto:
+cd hangmangame
 
-cd seu-repositorio
+2. (Opcional, mas recomendado) crie um ambiente virtual
 
-2. (Opcional, mas Recomendado) Crie um Ambiente Virtual
-
-É uma boa prática criar um ambiente virtual para isolar as dependências do projeto.
+Um ambiente virtual isola as dependências do projeto.
 
 # Criar o ambiente
 python -m venv venv
@@ -43,37 +41,35 @@ python -m venv venv
 # Ativar o ambiente
 # No Windows:
 venv\Scripts\activate
-# No MacOS/Linux:
+# No macOS/Linux:
 source venv/bin/activate
 
-3. Instale a Biblioteca NLTK
+3. Instale a biblioteca NLTK
 
-O projeto depende da biblioteca NLTK. Instale-a usando o pip:
+O projeto depende do NLTK. Instale com o pip:
 
 pip install nltk
 
-4. Descarregue os Pacotes NLTK Necessários
+4. Baixe os pacotes do NLTK
 
-Após instalar a biblioteca, precisa de descarregar os pacotes de dados específicos que o jogo utiliza (o corpus de palavras e a base de dados da WordNet).
-
-Pode fazer isso de forma fácil executando um único comando no seu terminal (com o ambiente virtual ativado, se criou um):
+Depois de instalar a biblioteca, baixe os pacotes de dados que o jogo usa (o corpus de palavras e a base da WordNet). Com o ambiente virtual ativado, se você criou um, rode:
 
 python -c "import nltk; nltk.download('mac_morpho'); nltk.download('wordnet'); nltk.download('omw-1.4')"
 
-Este comando executa um pequeno script Python que descarrega e instala automaticamente os três pacotes necessários. Só precisa de fazer isto uma vez.
+Esse comando baixa e instala os três pacotes. Você só precisa fazer isso uma vez.
 
-Como Jogar
-Com tudo instalado, basta executar o ficheiro principal do jogo:
+Como jogar
+Com tudo instalado, execute o arquivo principal do jogo:
 
 python nome_do_ficheiro.py
 
-(Troque nome_do_ficheiro.py pelo nome real do seu script Python, ex: jogo_forca.py)
+Troque nome_do_ficheiro.py pelo nome real do script, por exemplo jogo_forca.py.
 
-Pronto! O jogo irá iniciar no seu terminal. Divirta-se!
+Pronto. O jogo inicia no terminal.
 
-Como o Código Funciona
-Classe Hangman: Encapsula todo o estado e comportamento do jogo, como a palavra secreta, as letras erradas/corretas e os métodos para adivinhar letras e verificar o fim do jogo.
+Como o código funciona
+Classe Hangman: guarda o estado do jogo, como a palavra secreta, as letras certas e erradas, e os métodos para chutar uma letra e verificar o fim da partida.
 
-nltk.corpus.mac_morpho: É a fonte de milhares de palavras em português. O código filtra esta lista para selecionar apenas palavras adequadas para o jogo (com mais de 4 letras e sem caracteres especiais).
+nltk.corpus.mac_morpho: fornece as palavras em português. O código filtra a lista para escolher apenas palavras adequadas (com mais de 4 letras e sem caracteres especiais).
 
-nltk.corpus.wordnet: É uma grande base de dados lexical. Usamos a função de "hiperónimos" (relações "é um tipo de") para encontrar a categoria de uma palavra e usá-la como dica. Por exemplo, a WordNet sabe que cachorro é um tipo de canino.
+nltk.corpus.wordnet: é uma base lexical. O código usa as relações de hiperônimos ("é um tipo de") para achar a categoria de uma palavra e usá-la como dica. Por exemplo, a WordNet registra que cachorro é um tipo de canino.
